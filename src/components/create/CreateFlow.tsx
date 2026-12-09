@@ -6,6 +6,7 @@ import { ChatPanel } from "@/components/create/ChatPanel";
 import { ImportBox } from "@/components/create/ImportBox";
 import { PublishPanel } from "@/components/create/PublishPanel";
 import { PhotosEditor } from "@/components/photos/PhotosEditor";
+import { GetSeenChecklist } from "@/components/share/GetSeenChecklist";
 import { ApiError, apiRequest } from "@/lib/api-client";
 import { clearDraft, loadDraft, saveDraft } from "@/lib/draft-storage";
 import { uploadPhotoToServer } from "@/lib/storage";
@@ -279,6 +280,17 @@ export function CreateFlow({ siteOrigin }: { siteOrigin: string }) {
             onPublish={() => void handlePublish()}
           />
         </div>
+
+        {/* Published is the moment an owner is most willing to act on distribution. */}
+        {published ? (
+          <div className="mt-4">
+            <GetSeenChecklist
+              url={`${siteOrigin}/${published.slug}`}
+              businessName={profile?.name ?? "my business"}
+              businessId={published.id}
+            />
+          </div>
+        ) : null}
 
         <button
           type="button"
