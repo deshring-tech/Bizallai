@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { PhotosEditor } from "@/components/dashboard/editor/PhotosEditor";
 import { PlansEditor } from "@/components/dashboard/editor/PlansEditor";
 import { ReviewsEditor } from "@/components/dashboard/editor/ReviewsEditor";
 import { BusinessPageView } from "@/components/page/BusinessPageView";
+import { PhotosEditor } from "@/components/photos/PhotosEditor";
 import { SelectField, Section, TextArea, TextField } from "@/components/ui/Field";
 import { ApiError, apiRequest } from "@/lib/api-client";
+import { deletePhoto, uploadPhoto } from "@/lib/storage";
 import {
   BUSINESS_CATEGORIES,
   CATEGORY_LABELS,
@@ -236,9 +237,10 @@ export function ProfileEditor({ business, userId }: { business: Business; userId
 
         <PhotosEditor
           photos={profile.photos}
-          userId={userId}
-          businessId={business.id}
           onChange={(photos) => patch({ photos })}
+          // Signed in here, so the file goes straight to storage.
+          upload={async (file) => uploadPhoto(file, { userId, businessId: business.id })}
+          onRemove={(photo) => void deletePhoto(photo.url)}
         />
 
         <ReviewsEditor reviews={profile.reviews} onChange={(reviews) => patch({ reviews })} />
@@ -270,7 +272,8 @@ export function ProfileEditor({ business, userId }: { business: Business; userId
       <aside className="order-1 lg:order-2 lg:sticky lg:top-6 lg:h-[calc(100dvh-3rem)] lg:overflow-y-auto">
         <h2 className="mb-2 text-[13px] font-medium text-[color:var(--color-muted)]">Preview</h2>
         <div className="card overflow-hidden">
-          <div className="pointer-events-none select-none" aria-hidden="true">
+          {/* `inert` removes the preview's buttons from tab order and the accessibility tree. */}
+          <div inert className="select-none">
             <BusinessPageView business={preview} hideFooter />
           </div>
         </div>

@@ -18,7 +18,13 @@ export function PlanList({ plans, currency, onSelect, actionLabel }: Props) {
     <section id="plans" className="px-5 pt-8">
       <h2 className="text-lg font-semibold">Pricing</h2>
 
-      <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+      {/*
+        Container query, not a viewport one: this page is also rendered inside
+        narrow previews (setup, the editor, the landing page). A viewport
+        breakpoint gave two columns in a 320px frame and shattered plan names
+        down the middle.
+      */}
+      <ul className="mt-3 grid gap-3 @xl:grid-cols-2">
         {plans.map((plan, index) => (
           <li
             key={`${plan.name}-${index}`}
@@ -26,7 +32,7 @@ export function PlanList({ plans, currency, onSelect, actionLabel }: Props) {
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="truncate font-medium">{plan.name}</p>
+                <p className="font-medium break-words">{plan.name}</p>
                 {plan.description ? (
                   <p className="mt-0.5 text-[13px] text-[color:var(--color-muted)]">
                     {plan.description}

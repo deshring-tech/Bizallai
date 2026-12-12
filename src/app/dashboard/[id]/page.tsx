@@ -4,7 +4,9 @@ import { notFound, redirect } from "next/navigation";
 import { LeadsInbox } from "@/components/dashboard/LeadsInbox";
 import { PageControls } from "@/components/dashboard/PageControls";
 import { QrCard } from "@/components/dashboard/QrCard";
+import { DeletePageButton } from "@/components/dashboard/DeletePageButton";
 import { StatsCard } from "@/components/dashboard/StatsCard";
+import { GetSeenChecklist } from "@/components/share/GetSeenChecklist";
 import { currentUser } from "@/lib/auth";
 import { AppError } from "@/lib/errors";
 import { absoluteUrl, siteUrl } from "@/lib/env";
@@ -77,6 +79,16 @@ export default async function PageDashboard({ params }: Props) {
         </div>
       ) : null}
 
+      {business.status === "published" ? (
+        <div className="mt-4">
+          <GetSeenChecklist
+            url={publicUrl}
+            businessName={business.profile.name}
+            businessId={business.id}
+          />
+        </div>
+      ) : null}
+
       {qr ? (
         <div className="mt-4">
           <QrCard svg={qr} slug={business.slug} url={publicUrl} />
@@ -90,6 +102,11 @@ export default async function PageDashboard({ params }: Props) {
         <div className="mt-3">
           <LeadsInbox leads={leads} />
         </div>
+      </section>
+
+      {/* Last, and quiet: deletion is permanent and takes the enquiries with it. */}
+      <section className="mt-10 border-t border-[color:var(--color-hairline)] pt-6">
+        <DeletePageButton businessId={business.id} businessName={business.profile.name} />
       </section>
     </main>
   );

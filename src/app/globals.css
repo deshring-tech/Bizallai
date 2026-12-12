@@ -8,13 +8,16 @@
   thousands of differently branded pages with no per-tenant CSS.
 */
 @theme {
-  --color-ink: #16171a;
-  --color-muted: #64666e;
-  --color-hairline: #e6e4de;
+  --color-ink: #14151a;
+  --color-muted: #5f6370;
+  --color-hairline: #e7e4de;
   --color-canvas: #ffffff;
-  --color-raised: #f7f6f3;
+  --color-raised: #f6f5f2;
+  /* Warm ground for marketing sections, so white cards read as raised. */
+  --color-sand: #faf8f4;
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-sans-latin), var(--font-devanagari), ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, sans-serif;
   --radius-card: 16px;
 }
 
@@ -71,10 +74,6 @@
     color: var(--brand);
   }
 
-  .brand-border {
-    border-color: var(--brand);
-  }
-
   /* Tinted surface derived from the page's own brand colour. */
   .brand-tint {
     background-color: color-mix(in srgb, var(--brand) 8%, white);
@@ -84,6 +83,80 @@
     background: var(--color-canvas);
     border: 1px solid var(--color-hairline);
     border-radius: var(--radius-card);
+  }
+
+  /*
+    Must stay after `.card`: both live in this layer, and `.card`'s `border`
+    shorthand would otherwise reset the colour — which is exactly how the
+    featured plan and unread leads lost their highlight before.
+  */
+  .brand-border {
+    border-color: var(--brand);
+  }
+
+  /* --- Marketing type ------------------------------------------------- */
+
+  /* Display sizes need tighter tracking than the body scale. */
+  .display {
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    font-weight: 700;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brand);
+  }
+
+  /* A phone-shaped window onto a real published page. */
+  .device {
+    border: 10px solid var(--color-ink);
+    border-radius: 36px;
+    overflow: hidden;
+    background: var(--color-canvas);
+    box-shadow:
+      0 24px 48px -24px rgb(20 21 26 / 0.35),
+      0 2px 8px -2px rgb(20 21 26 / 0.12);
+  }
+
+  /* Long-form text on the privacy and terms pages. */
+  .legal h1 {
+    font-size: 1.75rem;
+    font-weight: 600;
+  }
+
+  .legal h2 {
+    margin-top: 2rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .legal p,
+  .legal li {
+    margin-top: 0.75rem;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+
+  .legal ul {
+    margin-top: 0.5rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  .legal strong {
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+
+  .legal a {
+    color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 }
 
